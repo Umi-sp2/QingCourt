@@ -1,0 +1,6 @@
+services:
+  campus:
+    environment:
+      CAMPUS_AGENT_MODE: ${CAMPUS_AGENT_MODE:-full}
+      MODEL_KEY: ${MODEL_KEY:?set MODEL_KEY in the private environment}
+      MODEL_BASE: ${MODEL_BASE:?set MODEL_BASE to an OpenAI-compatible URL including /v1}

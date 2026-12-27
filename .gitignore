@@ -1,0 +1,23 @@
+# 本机数据库、模型、日志和密钥
+/runtime/
+*.env
+.env.*
+!.env.example
+*.pass
+*.gguf
+*.safetensors
+*.ibd
+*.frm
+*.sqlite*
+*.pem
+*.log
+
+# 构建产物和本地开发环境
+/QingCourt-source.zip
+/backend/target/
+.idea/
+*.iml
+node_modules/
+
+# Sites 维护独立 Git 仓库
+/online/

@@ -1,0 +1,41 @@
+name: qingcourt
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: campus
+      MYSQL_USER: campus
+      MYSQL_PASSWORD: ${DB_PASS:?set DB_PASS}
+    volumes:
+      - records:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "96mb", "--maxmemory-policy", "allkeys-lru"]
+  campus:
+    build: ./backend
+    environment:
+      BIND: 0.0.0.0
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_PASS: ${DB_PASS:?set DB_PASS}
+      REDIS_HOST: redis
+      REDIS_ENABLED: "true"
+      MODEL_NAME: ${MODEL_NAME:-qwen3}
+      MODEL_KEY: ${MODEL_KEY:-local}
+    ports:
+      - "127.0.0.1:18763:18761"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+volumes:
+  records:
+
+
